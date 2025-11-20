@@ -1,8 +1,8 @@
-// src/AuthContext.tsx - FINAL VERSION
+// src/AuthContext.tsx 
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
-import type { User, AuthContextType } from './types.d.ts'; // CRITICAL: Correct type imports
+import type { User, AuthContextType } from './types.d.ts'; 
 
 const initialAuthContext: AuthContextType = {
     user: null,
@@ -14,8 +14,7 @@ const initialAuthContext: AuthContextType = {
 
 const AuthContext = createContext<AuthContextType>(initialAuthContext);
 
-export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    // Load state from local storage on initial load for persistence
+export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {    
     const [user, setUser] = useState<User | null>(() => {
         const savedUser = localStorage.getItem('currentUser');
         return savedUser ? JSON.parse(savedUser) : null;
@@ -37,12 +36,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     };
 
     const contextValue = {
-        user,
-        token,
-        isAuthenticated: !!user,
-        login,
-        logout,
-    };
+    user,
+    token,
+    isAuthenticated: !!user && !!token,
+    login,
+    logout,
+};
+
 
     return (
         <AuthContext.Provider value={contextValue}>

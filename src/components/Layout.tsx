@@ -1,9 +1,8 @@
-// src/components/Layout.tsx - FINAL VERSION
-
+// src/components/Layout.tsx -
 import React from 'react';
 import { Outlet, Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
-import type { User } from '../types.d.ts'; // Ensure User is imported for type safety
+import type { User } from '../types.d.ts'; 
 
 const NavigationLinks = () => {
     const { user, logout } = useAuth();
@@ -46,8 +45,7 @@ const Layout: React.FC = () => {
     const { user } = useAuth();
     
     return (
-      // FINAL STYLING FIX: data-theme is crucial for Daisy UI to render
-      <div data-theme="corporate" className="flex min-h-screen"> 
+        <div data-theme="corporate" className="flex min-h-screen"> 
         {/* 1. Sidebar */}
         <aside className="w-64 bg-base-200 p-4 shadow-xl flex flex-col">
           <h2 className="text-2xl font-extrabold mb-6 text-primary">ELMS</h2>

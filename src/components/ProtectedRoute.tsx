@@ -1,33 +1,37 @@
-// src/components/ProtectedRoute.tsx - FINAL VERSION
+// src/components/ProtectedRoute.tsx
 
-import React from 'react';
-import { Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from '../AuthContext'; 
-import type { Role } from '../types.d.ts'; // Explicitly import Role
+import React from "react";
+import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../AuthContext";
+import type { Role } from "../types.d.ts";
 
 interface ProtectedRouteProps {
-  allowedRoles: Role[]; // Use the imported Role type
-  children?: React.ReactNode; 
+  allowedRoles: Role[];
 }
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles, children }) => {
+const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles }) => {
   const { isAuthenticated, user } = useAuth();
 
-  // 1. Check if the user is authenticated (logged in)
+  
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
-  // 2. Check if the user has one of the allowed roles
-  // This now works because we fixed the tsconfig lib property!
-  if (user && allowedRoles.includes(user.role)) { 
-    // If children are provided (for Admin/Manager routes), render them.
-    // Otherwise, render the Outlet (for the main nested routes).
-    return children ? <>{children}</> : <Outlet />;
+  
+  if (user && !allowedRoles.includes(user.role)) {    
+    switch (user.role) {
+      case "Employee":
+        return <Navigate to="/dashboard" replace />;
+      case "Manager":
+        return <Navigate to="/manager/dashboard" replace />;
+      case "Admin":
+        return <Navigate to="/admin/dashboard" replace />;
+      default:
+        return <Navigate to="/login" replace />;
+    }
   }
-
-  // 3. If authenticated but role is not allowed 
-  return <Navigate to="/" replace />; 
+  
+  return <Outlet />;
 };
 
 export default ProtectedRoute;
