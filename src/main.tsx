@@ -1,13 +1,13 @@
-// src/main.tsx - FINAL CORRECT ORDER
+// src/main.tsx
 
-// 1. CRITICAL FIX: The CSS import MUST come first.
 import './index.css'; 
 
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from "./App";
-import { AuthProvider } from './AuthContext';
+import { AuthProvider } from "./context/AuthContext";
 
+console.log("API URL from env:", import.meta.env.VITE_API_URL);
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <AuthProvider>

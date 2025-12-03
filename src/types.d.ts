@@ -1,13 +1,14 @@
-// src/types.d.ts - Final Version with Exports
+// src/types.d.ts 
 
 export interface User {
   id: number;
   firstName: string;
   lastName: string;
   email: string;
-  role: 'Employee' | 'Manager' | 'Admin'; 
-  leaveBalance: number; 
+  role: "Admin" | "Employee";
+  leaveBalance: number;
 }
+
 
 export interface AuthContextType {
   user: User | null;
@@ -35,5 +36,4 @@ export interface LeaveRequest {
   requestedOn: string;
 }
 
-// Helper Type for Role
-export type Role = User['role'];
+export type Role = User['role'];  

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import AuthForm from '../components/AuthForm';
-import { useAuth } from '../AuthContext'; 
+import { useAuth } from "../context/AuthContext";
 import type { LoginCredentials, User } from '../types.d.ts'; 
 
 const RegisterPage: React.FC = () => {

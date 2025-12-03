@@ -1,37 +1,11 @@
-// src/components/ProtectedRoute.tsx
+//src/components/ProtectedRoute.tsx
 
-import React from "react";
-import { Navigate, Outlet } from "react-router-dom";
-import { useAuth } from "../AuthContext";
-import type { Role } from "../types.d.ts";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
-interface ProtectedRouteProps {
-  allowedRoles: Role[];
-}
-
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles }) => {
-  const { isAuthenticated, user } = useAuth();
-
-  
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-
-  
-  if (user && !allowedRoles.includes(user.role)) {    
-    switch (user.role) {
-      case "Employee":
-        return <Navigate to="/dashboard" replace />;
-      case "Manager":
-        return <Navigate to="/manager/dashboard" replace />;
-      case "Admin":
-        return <Navigate to="/admin/dashboard" replace />;
-      default:
-        return <Navigate to="/login" replace />;
-    }
-  }
-  
-  return <Outlet />;
+const ProtectedRoute = ({ children }: any) => {
+  const { token } = useAuth();
+  return token ? children : <Navigate to="/login" />;
 };
 
 export default ProtectedRoute;

@@ -1,7 +1,7 @@
 // src/components/Layout.tsx -
 import React from 'react';
 import { Outlet, Link } from 'react-router-dom';
-import { useAuth } from '../AuthContext';
+import { useAuth } from '../context/AuthContext';
 import type { User } from '../types.d.ts'; 
 
 const NavigationLinks = () => {
@@ -15,15 +15,7 @@ const NavigationLinks = () => {
         <div className="menu-title mt-2">Employee Tools</div>
         <li><Link to="/">📊 Dashboard</Link></li>
         <li><Link to="/apply-leave">📝 Apply Leave</Link></li>
-        <li><Link to="/history">📜 Leave History</Link></li>
-
-        {/* Manager Specific Links */}
-        {(user.role === 'Manager' || user.role === 'Admin') && (
-          <>
-            <div className="menu-title mt-4">Management</div>
-            <li><Link to="/manager-dashboard">👀 Pending Requests</Link></li>
-          </>
-        )}
+        <li><Link to="/history">📜 Leave History</Link></li>      
 
         {/* Admin Specific Links */}
         {user.role === 'Admin' && (
@@ -49,7 +41,7 @@ const Layout: React.FC = () => {
         {/* 1. Sidebar */}
         <aside className="w-64 bg-base-200 p-4 shadow-xl flex flex-col">
           <h2 className="text-2xl font-extrabold mb-6 text-primary">ELMS</h2>
-          <div className="flex-grow overflow-y-auto">
+          <div className="grow overflow-y-auto">
             <NavigationLinks />
           </div>
           <div className="p-2 border-t border-base-300 text-sm">
